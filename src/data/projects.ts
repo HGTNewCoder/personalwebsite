@@ -15,7 +15,7 @@ export const projects: Project[] = [
     image: "/projects/omnivox.png",
     tags: ["Python", "Raspberry Pi", "Assistive Technology"],
     githubUrl: "https://github.com/HGTNewCoder/OmniVox",
-    liveUrl: null,
+    liveUrl: "https://omnivox-chi.vercel.app",
   },
   {
     title: "Chinese Personal Learning App",
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     title: "Deforestation Detection",
     description:
       "A computer vision project that detects deforestation in satellite imagery using the U-Net model.",
-    image: "/projects/deforestation_detection.png",
+    image: "/projects/deforestation_detection.jpg",
     tags: ["Computer Vision", "Segmentation", "Satellite Imagery Analysis"],
     githubUrl: "https://github.com/HGTNewCoder/deforest_detection",
     liveUrl: null,
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     title: "Live Healthy",
     description:
       "A minimal Flask web application designed for looking up local health and nutrition information based on the user's location.",
-    image: "/projects/live_healthy.png",
+    image: "/projects/live_healthy.jpg",
     tags: ["LLMs", "HTML", "CSS", "JavaScript"],
     githubUrl: "https://github.com/HGTNewCoder/LiveHealthy",
     liveUrl: "https://nutrition-llms.onrender.com/",
