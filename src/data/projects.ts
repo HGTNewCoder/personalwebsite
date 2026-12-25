@@ -7,6 +7,13 @@ export interface Project {
   liveUrl: string | null;
 }
 
+/** Images fanned out in the hero: left, center, right. */
+export const heroImages = [
+  "/projects/deforestation_detection.jpg",
+  "/projects/omnivox_site.jpg",
+  "/projects/live_healthy.jpg",
+];
+
 export const projects: Project[] = [
   {
     title: "OmniVox",

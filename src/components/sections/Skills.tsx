@@ -1,53 +1,51 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Section } from "@/components/layout/Section";
+import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { resume } from "@/data/resume";
-import {
-  defaultTransition,
-  fadeUp,
-  staggerContainer,
-  viewportOnce,
-} from "@/lib/motion";
 
 export function Skills() {
   return (
-    <Section id="skills" label="Skills" title="Tools and foundations." dark>
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportOnce}
-        variants={staggerContainer}
-        className="grid gap-16 md:grid-cols-2 md:gap-12"
-      >
-        {resume.skills.categories.map((category, index) => (
-          <motion.div
-            key={category.title}
-            variants={fadeUp}
-            transition={defaultTransition}
-            className="border-t border-white/20 pt-12"
-          >
-            <p className="mb-8 font-mono-label text-white/60">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <h3 className="mb-10 text-2xl font-semibold tracking-tight text-white md:text-3xl">
-              {category.title}
-            </h3>
-            <div className="space-y-8">
+    <section
+      id="skills"
+      className="on-dark relative scroll-mt-0 overflow-hidden pb-56 pt-56 text-white md:pt-72"
+    >
+      {/* A soft red dome rising into the band */}
+      <div
+        aria-hidden
+        className="absolute left-1/2 top-44 h-[28rem] w-[130%] -translate-x-1/2 rounded-[50%] bg-[#b3261e] blur-3xl"
+      />
+      <div aria-hidden className="ember-band grain absolute inset-x-0 bottom-0 top-44" />
+
+      <div className="relative mx-auto max-w-7xl px-6 md:px-10">
+        <AnimatedSection>
+          <h2 className="text-balance text-center font-serif text-5xl leading-[1.05] md:text-7xl lg:text-[5rem]">
+            Tools and foundations
+          </h2>
+        </AnimatedSection>
+
+        <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-2">
+          {resume.skills.categories.map((category) => (
+            <AnimatedSection key={category.title}>
+              <h3 className="border-b border-white/60 pb-6 font-serif text-4xl leading-[1.1] md:text-5xl">
+                {category.title}
+              </h3>
               {category.groups.map((group) => (
-                <div key={`${category.title}-${group.label}`}>
-                  <p className="mb-4 font-mono-label text-white/60">
-                    {group.label}
-                  </p>
-                  <p className="text-base leading-relaxed text-white/80 md:text-lg">
-                    {group.items.join(" · ")}
-                  </p>
+                <div key={group.label} className="mt-8">
+                  <h4 className="mb-4 font-medium">{group.label}</h4>
+                  <ul className="flex flex-wrap gap-2.5">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-2xl bg-white/12 px-5 py-3 font-medium"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
-    </Section>
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

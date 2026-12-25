@@ -1,56 +1,32 @@
-import { Section } from "@/components/layout/Section";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { PillLink } from "@/components/ui/PillLink";
 import { resume } from "@/data/resume";
 
-const contactLinks = [
-  {
-    label: "Email",
-    href: `mailto:${resume.contact.email}`,
-    display: resume.contact.email,
-  },
-  {
-    label: "LinkedIn",
-    href: resume.contact.linkedin,
-    display: "LinkedIn",
-  },
-  {
-    label: "GitHub",
-    href: resume.contact.github,
-    display: "GitHub",
-  },
-];
-
 export function Contact() {
+  const { email, linkedin, github } = resume.contact;
+
   return (
-    <Section
-      id="contact"
-      label="Contact"
-      title="Let's build something meaningful."
-    >
-      <AnimatedSection delay={0.1}>
-        <p className="mb-12 max-w-xl text-lg text-muted md:text-xl">
+    <section id="contact" className="scroll-mt-16 py-20 md:py-32">
+      <AnimatedSection className="mx-auto flex max-w-7xl flex-col items-center px-6 text-center md:px-10">
+        <h2 className="text-balance font-serif text-4xl leading-[1.1] md:text-5xl">
+          Let&apos;s build something meaningful.
+        </h2>
+        <p className="mt-4 leading-relaxed">
           Interested in working together? Feel free to reach out.
         </p>
-        <ul className="space-y-6">
-          {contactLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                target={link.label === "Email" ? undefined : "_blank"}
-                rel={link.label === "Email" ? undefined : "noopener noreferrer"}
-                className="group flex items-baseline gap-6 border-t border-border py-6 transition-colors hover:text-muted"
-              >
-                <span className="w-24 shrink-0 font-mono-label text-muted-light">
-                  {link.label}
-                </span>
-                <span className="text-lg font-medium text-foreground transition-colors group-hover:text-muted md:text-xl">
-                  {link.display}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <a
+          href={`mailto:${email}`}
+          className="my-16 whitespace-nowrap font-serif text-[min(14vw,12.5rem)] italic leading-none transition-colors hover:text-accent md:my-24"
+        >
+          {email}
+        </a>
+        <div className="flex flex-wrap justify-center gap-3">
+          <PillLink href={linkedin}>LinkedIn</PillLink>
+          <PillLink href={github} variant="outline">
+            GitHub
+          </PillLink>
+        </div>
       </AnimatedSection>
-    </Section>
+    </section>
   );
 }

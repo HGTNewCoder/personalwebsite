@@ -74,7 +74,10 @@ export const resume: Resume = {
           },
           {
             label: "Cloud Computing",
-            items: ["Google Cloud Platform (Vertex AI and Compute Engine), Microsoft Azure (Foundry)"],
+            items: [
+              "Google Cloud Platform (Vertex AI and Compute Engine)",
+              "Microsoft Azure (Foundry)",
+            ],
           },
         ],
       },

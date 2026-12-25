@@ -1,17 +1,12 @@
 "use client";
 
-import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
-import { useRef } from "react";
-import { BrushStroke } from "@/components/ui/BrushStroke";
-import { InkText } from "@/components/ui/InkText";
-import { InkTrail } from "@/components/ui/InkTrail";
-import { InkWash } from "@/components/ui/InkWash";
-import { Seal } from "@/components/ui/Seal";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { PillLink } from "@/components/ui/PillLink";
+import { heroImages } from "@/data/projects";
 import { resume } from "@/data/resume";
-import { defaultTransition, fadeUp } from "@/lib/motion";
+import { defaultTransition, fadeUp, softEase } from "@/lib/motion";
 
-/** Each hero element settles in on its own beat, after the name is written. */
 const settle = (delay: number) => ({
   variants: fadeUp,
   initial: "hidden",
@@ -19,87 +14,67 @@ const settle = (delay: number) => ({
   transition: { ...defaultTransition, delay },
 });
 
+/** Resting place of each card once the stack fans out: left, center, right. */
+const fan = [
+  { x: "-62%", y: "9%", rotate: -10 },
+  { x: "0%", y: "0%", rotate: 0 },
+  { x: "62%", y: "9%", rotate: 10 },
+];
+
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  // As you scroll away, the hero dissolves like ink into water.
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0, 0.7], [0, 12]);
-  const filter = useMotionTemplate`blur(${blur}px)`;
-
   return (
-    <section
-      ref={ref}
-      id="hero"
-      className="relative flex min-h-svh flex-col overflow-hidden bg-background"
-    >
-      <InkWash />
-      <InkTrail />
+    <section id="hero" className="on-dark relative overflow-hidden text-white">
+      <div aria-hidden className="ember-hero grain absolute inset-0" />
 
-      <motion.div
-        style={{ y, opacity, filter }}
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-6 pb-16 pt-32 md:px-10 md:pb-20"
-      >
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="lg:col-span-7">
-            <motion.p {...settle(0.1)} className="mb-6 font-mono-label text-muted">
-              {resume.title}
-            </motion.p>
-            <div className="flex items-end gap-4 md:gap-6">
-              <h1 className="text-5xl font-semibold leading-[0.95] tracking-[-0.02em] text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
-                <InkText text={resume.name} trigger="mount" delay={0.25} />
-              </h1>
-              <Seal
-                trigger="mount"
-                delay={1.9}
-                className="mb-1 h-11 w-11 md:mb-2 md:h-14 md:w-14 lg:h-16 lg:w-16"
-              />
-            </div>
-            <BrushStroke
-              trigger="mount"
-              delay={0.95}
-              duration={1}
-              className="mt-5 h-4 w-full max-w-md text-foreground md:h-6 md:max-w-xl"
-            />
-          </div>
+      <div className="relative flex flex-col items-center px-6 pt-36 md:pt-40">
+        <motion.p {...settle(0.1)} className="mb-5 font-medium">
+          {resume.title}
+        </motion.p>
+        <motion.p
+          {...settle(0.2)}
+          className="max-w-5xl text-balance text-center font-serif text-5xl leading-none md:text-7xl lg:text-[5.5rem]"
+        >
+          {resume.tagline}
+        </motion.p>
+        <motion.div {...settle(0.35)} className="mt-10">
+          <PillLink href="#projects" variant="light">
+            See my projects
+          </PillLink>
+        </motion.div>
 
-          <div className="lg:col-span-5 lg:pb-2">
-            <motion.p
-              {...settle(1.25)}
-              className="max-w-md text-base leading-relaxed text-muted md:text-lg"
+        <div
+          aria-hidden
+          className="relative mt-16 aspect-[4/3] w-[52vw] max-w-[30rem] md:mt-20 md:w-[36vw]"
+        >
+          {heroImages.map((src, index) => (
+            <motion.div
+              key={src}
+              initial={{ x: "0%", y: "12%", rotate: 0, opacity: 0 }}
+              animate={{ ...fan[index], opacity: 1 }}
+              transition={{ duration: 1.2, ease: softEase, delay: 0.5 }}
+              className={`absolute inset-0 overflow-hidden rounded-2xl shadow-2xl shadow-black/30 ${
+                index === 1 ? "z-10" : ""
+              }`}
             >
-              {resume.tagline}
-            </motion.p>
-            <motion.div {...settle(1.4)} className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="#projects"
-                className="rounded-full bg-foreground px-6 py-3 font-mono-label text-background transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0.5"
-              >
-                View Projects
-              </a>
-              <a
-                href="#contact"
-                className="rounded-full border border-foreground/40 px-6 py-3 font-mono-label text-foreground transition-colors hover:border-foreground hover:bg-foreground/5"
-              >
-                Contact
-              </a>
+              <Image
+                src={src}
+                alt=""
+                fill
+                loading="eager"
+                sizes="(max-width: 768px) 52vw, 480px"
+                className="object-cover"
+              />
             </motion.div>
-          </div>
+          ))}
         </div>
-      </motion.div>
 
-      <motion.a
-        {...settle(1.7)}
-        href="#about"
-        aria-label="Scroll to about section"
-        className="absolute bottom-8 right-6 z-10 flex h-12 w-12 items-center justify-center border border-foreground/25 text-muted transition-colors hover:border-foreground/60 hover:text-foreground md:right-10"
-      >
-        <ArrowDown size={16} aria-hidden />
-      </motion.a>
+        <motion.h1
+          {...settle(0.8)}
+          className="mt-20 whitespace-nowrap pb-10 font-serif text-[min(18vw,20rem)] italic leading-[0.9] text-background md:mt-24"
+        >
+          {resume.name}
+        </motion.h1>
+      </div>
     </section>
   );
 }

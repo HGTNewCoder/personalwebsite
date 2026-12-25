@@ -1,73 +1,52 @@
-import { Seal } from "@/components/ui/Seal";
 import { navLinks, resume } from "@/data/resume";
+
+const columns = [
+  { title: "Navigate", links: [...navLinks, { label: "Contact", href: "#contact" }] },
+  {
+    title: "Connect",
+    links: [
+      { label: "Email", href: `mailto:${resume.contact.email}` },
+      { label: "LinkedIn", href: resume.contact.linkedin },
+      { label: "GitHub", href: resume.contact.github },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-6">
-            <div className="flex items-end gap-4">
-              <h2 className="text-3xl font-semibold leading-[0.95] tracking-[-0.02em] text-foreground md:text-4xl lg:text-5xl">
-                {resume.name}
-              </h2>
-              <Seal delay={0.3} className="h-10 w-10 md:h-12 md:w-12" />
+    <footer className="on-dark relative text-white">
+      <div aria-hidden className="ember-footer grain absolute inset-0" />
+      <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-60 md:px-10">
+        <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-4">
+          <p className="font-serif text-5xl leading-none sm:col-span-2 md:text-6xl">
+            {resume.name}
+          </p>
+          {columns.map((column) => (
+            <div key={column.title}>
+              <p className="mb-5 text-lg font-medium">{column.title}</p>
+              <ul className="space-y-3">
+                {column.links.map((link) => {
+                  const external = link.href.startsWith("http");
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <p className="mt-6 font-mono-label text-muted">
-              © {new Date().getFullYear()} {resume.name}. All rights reserved.
-            </p>
-          </div>
-
-          <div className="md:col-span-3">
-            <p className="mb-6 font-mono-label text-muted-light">Navigate</p>
-            <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="font-mono-label text-muted transition-colors hover:text-foreground"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <p className="mb-6 font-mono-label text-muted-light">Connect</p>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href={`mailto:${resume.contact.email}`}
-                  className="font-mono-label text-muted transition-colors hover:text-foreground"
-                >
-                  Email
-                </a>
-              </li>
-              <li>
-                <a
-                  href={resume.contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-label text-muted transition-colors hover:text-foreground"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={resume.contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-label text-muted transition-colors hover:text-foreground"
-                >
-                  GitHub
-                </a>
-              </li>
-            </ul>
-          </div>
+          ))}
         </div>
+        <p className="mt-16 border-t border-white/50 pt-8 text-sm">
+          © {new Date().getFullYear()} {resume.name}. All rights reserved.
+        </p>
       </div>
     </footer>
   );

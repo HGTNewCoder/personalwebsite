@@ -1,28 +1,24 @@
 @import "tailwindcss";
 
-/* Ink on paper: warm paper ground, ink-black text, one seal-red accent. */
+/* Ember on blush: warm blush ground, near-black serif type, grainy red bands. */
 :root {
-  --background: #f3eee4;
-  --foreground: #0b0b0b;
-  --muted: #57534d;
-  --muted-light: #6b6660;
-  --border: #ddd5c7;
-  --surface: #faf7f0;
-  --surface-dark: #0b0b0b;
-  --seal: #b3261e;
+  --background: #fff7f5;
+  --foreground: #160602;
+  --muted: #5e4a45;
+  --border: #b9a6a1;
+  --accent: #ce2d19;
+  --accent-deep: #a3200f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-muted-light: var(--muted-light);
   --color-border: var(--border);
-  --color-surface: var(--surface);
-  --color-surface-dark: var(--surface-dark);
-  --color-seal: var(--seal);
-  --font-sans: var(--font-display);
-  --font-mono: var(--font-mono);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --font-sans: var(--font-mona);
+  --font-serif: var(--font-instrument);
 }
 
 html {
@@ -38,39 +34,46 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-mona), system-ui, sans-serif;
 }
 
-/* Subtle paper grain over the whole page */
-body::before {
+/* Grain laid over any red band */
+.grain::after {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 100;
   pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ember-hero {
+  background: linear-gradient(112deg, #7d1620 0%, #b3261e 28%, #cb3527 55%, #de6450 80%, #eb8d78 100%);
+  mask-image: linear-gradient(#000 calc(100% - 2.5rem - 9vw), transparent calc(100% - 1rem));
+}
+
+.ember-band {
+  background: linear-gradient(200deg, #b3261e 0%, #bd2a1c 55%, #a3200f 100%);
+  mask-image: linear-gradient(transparent, #000 14rem, #000 calc(100% - 12rem), transparent);
+}
+
+.ember-footer {
+  background: linear-gradient(100deg, #7d1620 0%, #a3200f 45%, #c02a1a 100%);
+  mask-image: linear-gradient(transparent, #000 12rem);
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--seal) 22%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 :focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
-/* Ensure focus stays visible against dark surfaces */
+/* Ensure focus stays visible against the red bands */
 .on-dark :focus-visible {
   outline-color: #ffffff;
-}
-
-.font-mono-label {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
